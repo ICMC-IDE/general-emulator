@@ -1,0 +1,96 @@
+name = "ICMC"
+
+[spec_config]
+program_counter_register = "pc"
+stack_register = "sp"
+stack_pushpop_bits = 16
+stack_grow_direction = "down"
+
+[memory]
+total_bits = 524280
+# initializer_hook = function
+# read_hook = function
+# write_hook = function
+
+[extra_hardware.ioserial]
+total_bits = 8
+read_hook = "ioserial_read"
+write_hook = "ioserial_write"
+
+[registers.r0]
+total_bits = 16
+# initial_value = 0
+# read_hook = function
+# write_hook = function
+
+[registers.r1]
+total_bits = 16
+
+[registers.r2]
+total_bits = 16
+
+[registers.r3]
+total_bits = 16
+
+[registers.r4]
+total_bits = 16
+
+[registers.r5]
+total_bits = 16
+
+[registers.r6]
+total_bits = 16
+
+[registers.r7]
+total_bits = 16
+
+[registers.pc]
+total_bits = 16
+
+[registers.sp]
+total_bits = 16
+initial_value = 65535
+
+[registers.fr]
+total_bits = 16
+
+
+[main_instruction_group]
+subopcode_mask = "111111"
+
+
+[main_instruction_group.subgroups.alu_w_carry]
+opcode = "1000dd"
+subopcode_mask = "0000110000000001"
+
+[main_instruction_group.subgroups.alu_w_carry.arguments.rx]
+kind = "Register"
+mask = "0000001110000000"
+# converter = "direct"
+
+[main_instruction_group.subgroups.alu_w_carry.arguments.ry]
+kind = "Register"
+mask = "0000000001110000"
+
+[main_instruction_group.subgroups.alu_w_carry.arguments.rz]
+kind = "Register"
+mask = "0000000000001110"
+
+
+[main_instruction_group.subgroups.incdec]
+group = "main"
+opcode = "100100"
+subopcode_mask = "0000000001000000"
+
+[main_instruction_group.subgroups.incdec.arguments.rx]
+kind = "Register"
+mask = "0000001110000000"
+
+[main_instruction_group.subgroups.incdec.instructions.inc]
+opcode = "0"
+executor = "exec_inc"
+# arguments = []
+
+[main_instruction_group.subgroups.incdec.instructions.dec]
+opcode = "1"
+executor = "exec_dec"
